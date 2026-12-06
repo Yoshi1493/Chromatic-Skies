@@ -5,6 +5,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
+    serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 245957615140351866, guid: 4e06125b108514547b6fc9b6887da3eb, type: 3}
@@ -77,6 +78,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7943771795135557499, guid: 4e06125b108514547b6fc9b6887da3eb, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3140064405051798717, guid: 4e06125b108514547b6fc9b6887da3eb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -2750019313650781902}
   m_SourcePrefab: {fileID: 100100000, guid: 4e06125b108514547b6fc9b6887da3eb, type: 3}
 --- !u!1 &1575430968703495904 stripped
 GameObject:
@@ -96,6 +103,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   transform: {fileID: 0}
-  projectileData: {fileID: 11400000, guid: 6f17133ad7fcc1c40b133cda0f4fb803, type: 2}
   moveDirection: {x: 0, y: 0, z: 0}
-  currentSpeed: 0
+  projectileData: {fileID: 11400000, guid: 17a11a217821fd841abc6d24473c8b0f, type: 2}
