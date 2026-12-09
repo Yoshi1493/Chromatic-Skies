@@ -24,8 +24,6 @@ public class PlayerBullet : Bullet
     protected override void Update()
     {
         base.Update();
-
-        CheckCollisionWith<CommonEnemy>();
         CheckCollisionWith<Boss>();
     }
     protected override IEnumerator Move()
