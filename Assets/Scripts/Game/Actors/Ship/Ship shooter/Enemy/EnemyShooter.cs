@@ -34,9 +34,3 @@ public abstract class EnemyShooter<TShip, TProjectile> : Shooter<TShip, TProject
         StopAllCoroutines();
     }
 }
-
-public abstract class CommonEnemyShooter<TProjectile> : EnemyShooter<CommonEnemy, TProjectile>
-    where TProjectile : Projectile
-{
-
-}
