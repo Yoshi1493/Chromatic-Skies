@@ -4,25 +4,22 @@ using UnityEngine;
 public class ScorpioBullet61 : BossBullet, ITimestoppable
 {
     new CircleCollider2D collider;
-    bool hasStopped;
+    protected override int CollisionMask => base.CollisionMask | 1 << LayerMask.NameToLayer("Enemy bullet");
 
     protected override float MaxLifetime => 20f;
 
     #region Interface impl.
 
     public Color OriginalColour { get; set; }
+    public bool HasStopped { get; set; }
 
     public void Stop()
     {
-        if (!hasStopped)
-        {
-            StopAllCoroutines();
+        StopAllCoroutines();
 
-            SpriteRenderer.color = Color.white;
-            MoveSpeed = 0f;
-            collider.enabled = false;
-            hasStopped = true;
-        }
+        SpriteRenderer.color = Color.white;
+        MoveSpeed = 0f;
+        collider.enabled = false;
     }
 
     public void Resume()
@@ -52,7 +49,7 @@ public class ScorpioBullet61 : BossBullet, ITimestoppable
 
         OriginalColour = SpriteRenderer.color;
         collider.enabled = true;
-        hasStopped = false;
+        HasStopped = false;
     }
 
     protected override void Update()
@@ -64,6 +61,24 @@ public class ScorpioBullet61 : BossBullet, ITimestoppable
             Color c = SpriteRenderer.color;
             c.a = Mathf.Clamp01(currentLifetime * 2f);
             SpriteRenderer.color = c;
+        }
+
+        CheckCollisionWith<ScorpioBullet0>();
+        CheckCollisionWith<ScorpioBullet60>();
+    }
+
+    protected override void HandleCollision(Collider2D coll)
+    {
+        base.HandleCollision(coll);
+
+        if (coll.TryGetComponent(out ScorpioBullet0 _) && !HasStopped)
+        {
+            Stop();
+            HasStopped = true;
+        }
+        if (coll.TryGetComponent(out ScorpioBullet60 _))
+        {
+            Destroy();
         }
     }
 

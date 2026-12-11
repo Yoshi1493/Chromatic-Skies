@@ -5,18 +5,9 @@ public class ScorpioBullet62 : BossBullet
 {
     protected override float MaxLifetime => Mathf.Infinity;
 
-    bool clockwise;
-    public void Reverse() => clockwise = !clockwise;
-
     protected override IEnumerator Move()
     {
         yield return this.TransformRotateAround(ActorMovementHelper.bossSpawnPosition, MaxLifetime, 6f);
-    }
-
-    protected override void OnEnable()
-    {
-        base.OnEnable();
-        clockwise = true;
     }
 
     protected override void Update()

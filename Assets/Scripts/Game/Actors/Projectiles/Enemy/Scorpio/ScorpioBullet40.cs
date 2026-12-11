@@ -4,12 +4,14 @@ using UnityEngine;
 public class ScorpioBullet40 : BossBullet, ITimestoppable
 {
     new CircleCollider2D collider;
+    protected override int CollisionMask => base.CollisionMask | 1 << LayerMask.NameToLayer("Enemy bullet");
 
     protected override float MaxLifetime => 20f;
 
     #region Interface impl.
 
     public Color OriginalColour { get; set; }
+    public bool HasStopped { get; set; }
 
     public void Stop()
     {
@@ -45,6 +47,24 @@ public class ScorpioBullet40 : BossBullet, ITimestoppable
 
         OriginalColour = SpriteRenderer.color;
         collider.enabled = true;
+        HasStopped = false;
+    }
+
+    protected override void Update()
+    {
+        base.Update();
+        CheckCollisionWith<ScorpioBullet0>();
+    }
+
+    protected override void HandleCollision(Collider2D coll)
+    {
+        base.HandleCollision(coll);
+
+        if (coll.TryGetComponent(out ScorpioBullet0 _) && !HasStopped)
+        {
+            Stop();
+            HasStopped = true;
+        }
     }
 
     protected override IEnumerator Move()
@@ -52,5 +72,11 @@ public class ScorpioBullet40 : BossBullet, ITimestoppable
         float startSpeed = MoveSpeed;
         yield return this.LerpSpeed(startSpeed, 0f, 0.5f);
         yield return this.LerpSpeed(0f, startSpeed * 0.5f, 3f);
+    }
+
+    public override void Destroy()
+    {
+        collider.enabled = false;
+        base.Destroy();
     }
 }

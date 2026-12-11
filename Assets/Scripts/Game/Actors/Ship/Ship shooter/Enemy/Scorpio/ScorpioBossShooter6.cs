@@ -9,9 +9,9 @@ public class ScorpioBossShooter6 : BossShooter<BossBullet>
     const int RingCount = 3;
     const int BranchCount = 6;
     const float BranchSpacing = 360f / BranchCount;
-    const int BulletCount = 15;
+    const int BulletCount = 12;
     const float BulletSpacing = 5f;
-    const float BulletSpawnRadius = 0.6f;
+    const float BulletSpawnRadius = 0.8f;
     const float BulletBaseSpeed = 1f;
     const float BulletSpeedModifier = 0.5f;
 
@@ -26,7 +26,7 @@ public class ScorpioBossShooter6 : BossShooter<BossBullet>
         SetSubsystemEnabled(1);
         yield return WaitForSeconds(3f);
 
-        specialBullet = SpawnProjectile(1, 0f, Vector3.zero);
+        specialBullet = SpawnProjectile(1, 180f, Vector3.zero);
         specialBullet.Fire();
 
         yield return WaitForSeconds(1f);
@@ -44,7 +44,7 @@ public class ScorpioBossShooter6 : BossShooter<BossBullet>
                         float z = (ii * BranchSpacing) + r;
                         float s = BulletBaseSpeed + (i * BulletSpeedModifier);
                         float t = ((iii - ((BulletCount - 1) / 2f)) * BulletSpacing);
-                        Vector3 pos = specialBullet.transform.position + (BulletSpawnRadius * specialBullet.transform.up.RotateVectorBy(z));
+                        Vector3 pos = specialBullet.transform.position + (BulletSpawnRadius * -specialBullet.transform.up.RotateVectorBy(z));
 
                         bulletData.colour = bulletData.gradient.Evaluate(Mathf.InverseLerp(0f, 360f, z));
 

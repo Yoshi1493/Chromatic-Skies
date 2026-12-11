@@ -4,28 +4,23 @@ using static CoroutineHelper;
 
 public class ScorpioBullet0 : BossBullet
 {
-    new CircleCollider2D collider;
+    CircleCollider2D coll;
 
     [SerializeField] AnimationCurve growCurve;
     const float GrowDuration = 1f;
     const float EndRadius = 27f;
 
-    protected override int MaxCollisions => 256;
-    protected override int CollisionMask => 1 << LayerMask.NameToLayer("Enemy bullet");
-    protected override int NumCollisions => Physics2D.OverlapCircle(transform.position, HitboxSize, contactFilter, collisionResults);
-
-    protected override float MaxLifetime => GrowDuration;
-
     protected override void Awake()
     {
         base.Awake();
-        collider = GetComponent<CircleCollider2D>();
+        coll = GetComponent<CircleCollider2D>();
     }
 
     protected override void OnEnable()
     {
         base.OnEnable();
         SpriteRenderer.size = Vector2.zero;
+        coll.enabled = true;
     }
 
     protected override IEnumerator Move()
@@ -36,8 +31,8 @@ public class ScorpioBullet0 : BossBullet
         {
             float t = growCurve.Evaluate(currentLerpTime / GrowDuration);
 
-            SpriteRenderer.size = Vector2.Lerp(Vector2.zero, 2f * EndRadius * Vector3.one, t);
-            collider.radius = Mathf.Lerp(0f, EndRadius, t);
+            SpriteRenderer.size = Vector2.Lerp(Vector2.zero, 2f * EndRadius * Vector2.one, t);
+            coll.radius = Mathf.Lerp(0f, EndRadius, t);
 
             yield return null;
             currentLerpTime += Time.deltaTime;
@@ -49,15 +44,18 @@ public class ScorpioBullet0 : BossBullet
 
     protected override void Update()
     {
-        CheckCollisionWith<ITimestoppable>();
+        
     }
 
     protected override void HandleCollision(Collider2D coll)
     {
-        if (coll.TryGetComponent(out ITimestoppable bullet))
-        {
-            bullet.Stop();
-        }
+
+    }
+
+    public override void Destroy()
+    {
+        base.Destroy();
+        coll.enabled = false;
     }
 
 #if UNITY_EDITOR
