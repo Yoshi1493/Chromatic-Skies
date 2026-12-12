@@ -613,7 +613,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1551216913506170305, guid: 34395c8b735b6074aa16b730b885c19f, type: 3}
       propertyPath: audioDictionary.m_values.Array.data[1].data.Array.size
-      value: 7
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 1551216913506170305, guid: 34395c8b735b6074aa16b730b885c19f, type: 3}
       propertyPath: audioDictionary.m_values.Array.data[0].data.Array.data[0].clip
@@ -630,11 +630,19 @@ PrefabInstance:
     - target: {fileID: 1551216913506170305, guid: 34395c8b735b6074aa16b730b885c19f, type: 3}
       propertyPath: audioDictionary.m_values.Array.data[1].data.Array.data[5].clip
       value: 
-      objectReference: {fileID: 8300000, guid: 122d8d6dd56d56a449277b0be54e15f3, type: 3}
+      objectReference: {fileID: 8300000, guid: fe21c37fcd8af5b42beccd6c6e3d5c5c, type: 3}
     - target: {fileID: 1551216913506170305, guid: 34395c8b735b6074aa16b730b885c19f, type: 3}
       propertyPath: audioDictionary.m_values.Array.data[1].data.Array.data[6].clip
       value: 
+      objectReference: {fileID: 8300000, guid: 122d8d6dd56d56a449277b0be54e15f3, type: 3}
+    - target: {fileID: 1551216913506170305, guid: 34395c8b735b6074aa16b730b885c19f, type: 3}
+      propertyPath: audioDictionary.m_values.Array.data[1].data.Array.data[7].clip
+      value: 
       objectReference: {fileID: 8300000, guid: 2cf27d6c9f7fe764c99d956b56684174, type: 3}
+    - target: {fileID: 1551216913506170305, guid: 34395c8b735b6074aa16b730b885c19f, type: 3}
+      propertyPath: audioDictionary.m_values.Array.data[1].data.Array.data[8].clip
+      value: 
+      objectReference: {fileID: 8300000, guid: ed8f389448b1e8c4a85105e1efa24ae6, type: 3}
     - target: {fileID: 1551216913506170306, guid: 34395c8b735b6074aa16b730b885c19f, type: 3}
       propertyPath: m_Name
       value: Audio Manager
