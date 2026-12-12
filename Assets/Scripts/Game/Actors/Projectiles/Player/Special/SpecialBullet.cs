@@ -5,6 +5,8 @@ public abstract class SpecialBullet : PlayerBullet
     //[special bullet <-> boss bullet] collision detection requires a collider in at least one party
     new protected Collider2D collider;
 
+    protected override int CollisionMask => 0;
+
     protected override void Awake()
     {
         base.Awake();
