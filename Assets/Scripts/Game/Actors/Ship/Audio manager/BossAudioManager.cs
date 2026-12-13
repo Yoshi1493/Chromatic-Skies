@@ -12,11 +12,17 @@ public class BossAudioManager : MonoBehaviour
 
     void OnLoseLife()
     {
-        //play lose-life sfx
+        AudioManager.Instance.PlaySound("boss_loselife", false);
     }
 
     void OnDie()
     {
         //play death sfx
+    }
+
+    void OnDestroy()
+    {
+        boss.LoseLifeAction -= OnLoseLife;
+        boss.DeathAction -= OnDie;
     }
 }

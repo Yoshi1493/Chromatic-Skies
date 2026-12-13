@@ -42,7 +42,7 @@ public class PlayerAudioManager : MonoBehaviour
 
     void OnLoseLife()
     {
-        //play lose-life sfx
+        AudioManager.Instance.PlaySound("player_loselife", false);
     }
 
     void OnRespawn()
@@ -53,5 +53,13 @@ public class PlayerAudioManager : MonoBehaviour
     void OnDie()
     {
         //play death sfx
+    }
+
+    void OnDestroy()
+    {
+        player.TakeDamageAction -= OnTakeDamage;
+        player.LoseLifeAction -= OnLoseLife;
+        player.RespawnAction -= OnRespawn;
+        player.DeathAction -= OnDie;
     }
 }
