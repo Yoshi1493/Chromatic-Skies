@@ -96,6 +96,7 @@ public abstract class BossBullet : Bullet
     void OnDestroy()
     {
         parentShip.LoseLifeAction -= OnBossLoseLife;
+        playerShip.LoseLifeAction -= Destroy;
     }
 
     public override void ReturnToObjectPool()
