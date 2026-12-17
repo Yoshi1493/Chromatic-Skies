@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,6 +9,7 @@ public class LevelLoader : MonoBehaviour
     Animator animator;
 
     IEnumerator sceneTransitionCoroutine;
+    public event Action SceneTransitionAction;
 
     void Awake()
     {
@@ -33,6 +35,7 @@ public class LevelLoader : MonoBehaviour
     IEnumerator RunSceneTransition(int sceneIndex)
     {
         animator.SetTrigger("Start");
+        SceneTransitionAction?.Invoke();
 
         yield return null;
         yield return WaitUntil(() => animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= 1f);

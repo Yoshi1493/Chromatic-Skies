@@ -13,12 +13,17 @@ public abstract class Menu : MonoBehaviour
     protected InputAction submitInput;
     protected InputAction backInput;
 
+    LevelLoader levelLoader;
+
     protected virtual void Awake()
     {
         thisMenu = GetComponent<Canvas>();
         uiMap = inputActions.FindActionMap("UI");
         submitInput = uiMap.FindAction("Submit");
         backInput = uiMap.FindAction("Cancel");
+
+        levelLoader = FindAnyObjectByType<LevelLoader>();
+        levelLoader.SceneTransitionAction += OnSceneTransition;
     }
 
     public void Open(GameObject newSelectedGameObject)
@@ -62,5 +67,15 @@ public abstract class Menu : MonoBehaviour
         }
 
         enabled = false;
+    }
+
+    void OnSceneTransition()
+    {
+        uiMap.Disable();
+    }
+
+    void OnDestroy()
+    {
+        levelLoader.SceneTransitionAction -= OnSceneTransition;
     }
 }

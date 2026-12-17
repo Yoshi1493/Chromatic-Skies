@@ -12,7 +12,8 @@ public class InputHandler : MonoBehaviour
     [SerializeField] InputActionAsset inputActions;
     InputActionMap playerMap;
     InputActionMap pauseMap;
-    
+
+    LevelLoader levelLoader;
 
     void Awake()
     {
@@ -28,10 +29,13 @@ public class InputHandler : MonoBehaviour
         {
             playerMap.Enable();
             pauseMap.Enable();
-            
+
             pauseHandler = FindAnyObjectByType<PauseHandler>();
             pauseHandler.GamePauseAction += OnGamePaused;
-        }        
+        }
+
+        levelLoader = FindAnyObjectByType<LevelLoader>();
+        levelLoader.SceneTransitionAction += OnSceneTransition;
     }
 
     void Start()
@@ -44,6 +48,12 @@ public class InputHandler : MonoBehaviour
     static void OnSceneLoad()
     {
         lastSelectedGameObject = EventSystem.current.firstSelectedGameObject;
+    }
+
+    void OnSceneTransition()
+    {
+        playerMap.Disable();
+        pauseMap.Disable();
     }
 
     void Update()
@@ -102,5 +112,10 @@ public class InputHandler : MonoBehaviour
     void OnGamePaused(bool state)
     {
         enabled = state;
+    }
+
+    void OnDestroy()
+    {
+        levelLoader.SceneTransitionAction -= OnSceneTransition;
     }
 }
