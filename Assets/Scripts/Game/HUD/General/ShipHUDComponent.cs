@@ -1,7 +1,7 @@
 using UnityEngine;
 
 public abstract class ShipHUDComponent<TShip> : MonoBehaviour
-    where TShip : CharacterShip
+    where TShip : Ship
 {
     protected TShip ship;
 

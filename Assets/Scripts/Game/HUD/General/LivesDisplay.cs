@@ -4,7 +4,7 @@ using UnityEngine.UI;
 using static CoroutineHelper;
 
 public class LivesDisplay<TShip> : ShipHUDComponent<TShip>
-    where TShip : CharacterShip
+    where TShip : Ship
 {
     protected Image[] lifeIcons;
     [SerializeField] IntObject currentLives;

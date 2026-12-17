@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using static CoroutineHelper;
 
-public class Boss : CharacterShip
+public class Boss : Ship
 {
     [Space]
     [SerializeField] Transform bulletSystemContainer;

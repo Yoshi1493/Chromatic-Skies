@@ -3,7 +3,7 @@ using TMPro;
 
 [RequireComponent(typeof(TextMeshProUGUI))]
 public class HealthDisplay<TShip> : ShipHUDComponent<TShip>
-    where TShip : CharacterShip
+    where TShip : Ship
 {
     protected TextMeshProUGUI healthText;
 
